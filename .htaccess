@@ -1,0 +1,6 @@
+Options -Indexes
+DirectoryIndex index.php
+
+<FilesMatch "^\.env">
+    Require all denied
+</FilesMatch>

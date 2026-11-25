@@ -1,0 +1,7 @@
+.env
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.phpunit.cache/
+vendor/
+node_modules/
