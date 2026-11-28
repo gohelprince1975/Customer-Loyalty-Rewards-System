@@ -19,7 +19,7 @@ session_set_cookie_params([
 session_start();
 $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
 
-function respond(array $body, int $status = 200): never
+function respond(array $body, int $status = 200): void
 {
     http_response_code($status);
     echo json_encode($body, JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);

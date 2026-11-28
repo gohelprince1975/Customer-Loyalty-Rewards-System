@@ -3,9 +3,12 @@ declare(strict_types=1);
 
 final class AppError extends RuntimeException
 {
-    public function __construct(string $message, public readonly int $status = 400)
+    public int $status;
+
+    public function __construct(string $message, int $status = 400)
     {
         parent::__construct($message);
+        $this->status = $status;
     }
 }
 
@@ -193,7 +196,12 @@ function customer_by_id(int $id): array
     if (!$customer) {
         throw new AppError('Customer account not found.', 404);
     }
-    return $customer;
+    return [
+        'id' => (int) $customer['id'],
+        'name' => $customer['name'],
+        'email' => $customer['email'],
+        'points' => (int) $customer['points'],
+    ];
 }
 
 function authenticate_customer(string $email, string $password): ?array
@@ -204,8 +212,12 @@ function authenticate_customer(string $email, string $password): ?array
     if (!$customer || !password_verify($password, $customer['password_hash'])) {
         return null;
     }
-    unset($customer['password_hash']);
-    return $customer;
+    return [
+        'id' => (int) $customer['id'],
+        'name' => $customer['name'],
+        'email' => $customer['email'],
+        'points' => (int) $customer['points'],
+    ];
 }
 
 function claim_box_code(int $customerId, string $rawCode): array
